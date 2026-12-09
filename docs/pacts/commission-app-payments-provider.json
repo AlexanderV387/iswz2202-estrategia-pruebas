@@ -1,0 +1,32 @@
+{
+  "consumer": { "name": "commission-app" },
+  "provider": { "name": "payments-provider" },
+  "interactions": [
+    {
+      "description": "una solicitud de autorizacion valida",
+      "providerStates": [ { "name": "la tarjeta tok_123 tiene fondos" } ],
+      "request": {
+        "method": "POST",
+        "path": "/payments/authorize",
+        "headers": { "Content-Type": "application/json" },
+        "body": { "cardToken": "tok_123", "amount": 25.5, "currency": "USD", "merchantId": "m-1" },
+        "matchingRules": {
+          "body": {
+            "$.cardToken": { "matchers": [ { "match": "type" } ] },
+            "$.amount": { "matchers": [ { "match": "decimal" } ] },
+            "$.merchantId": { "matchers": [ { "match": "type" } ] }
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "body": { "authorizationId": "auth-1", "status": "APPROVED" },
+        "matchingRules": {
+          "body": { "$.authorizationId": { "matchers": [ { "match": "type" } ] } }
+        }
+      }
+    }
+  ],
+  "metadata": { "pactSpecification": { "version": "3.0.0" } }
+}
